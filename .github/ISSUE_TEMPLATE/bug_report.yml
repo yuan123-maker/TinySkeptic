@@ -1,0 +1,37 @@
+name: "Bug report · 问题反馈"
+description: "Report a reproducible problem using synthetic data. 用虚构数据复现问题。"
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Public form. Please omit private chats, real workbooks, file paths with usernames and credentials. 公开表单，请勿上传真实对话、工作表、含用户名的路径或凭证。"
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Affected area · 涉及功能"
+      options:
+        - "Did I Say That? · 我说过吗？"
+        - "Just This · 只改这里"
+        - "Messy Excel · 脏数据生成器"
+        - "Installation or docs · 安装或文档"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: "Steps and synthetic input · 复现步骤与虚构输入"
+      description: "Include the command or prompt. For generated files include the seed. 附上命令或提示词，生成数据请注明随机种子。"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Expected and actual results · 预期结果和实际表现"
+      description: "Include the smallest relevant output or error. 仅附相关输出或报错。"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "Versions · 运行环境"
+      placeholder: "OS, Python, openpyxl, agent, commit"

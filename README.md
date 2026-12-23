@@ -1,13 +1,16 @@
 # TinySkeptic
 
-**Three small agent skills for checking what was said, what changed, and what a spreadsheet importer can handle.**
+[![TinySkeptic CI](https://github.com/yuan123-maker/TinySkeptic/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/yuan123-maker/TinySkeptic/actions/workflows/checks.yml) [![MIT](https://img.shields.io/badge/license-MIT-176655)](LICENSE)
 
-[简体中文](README.zh-CN.md) · [Run a demo](#quick-start) · [Evaluation set](evals/intent.json) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Install](#install) · [Run a demo](#quick-start) · [Worked examples](docs/examples.md) · [Contribute](CONTRIBUTING.md)
 
-> “Only change the header font.” The headers look fine. The grand total still reads 24.
-> Then you change a quantity. The total stays 24.
+**Three agent skills to catch invented promises, unintended spreadsheet edits and data import mistakes.**
 
-The included example catches the formula replacement, a deleted hidden sheet and one missed header cell. All examples are synthetic. The Python utilities run locally with no API credentials.
+![Seven headers changed. E2 lost its formula, the Lookup sheet disappeared and H1 was missed.](docs/audit.svg)
+
+> “Only change the header font.” The total still reads 24. Change the quantity from 3 to 4 and the total stays at 24.
+
+Just This spots the formula replaced by a number, the deleted hidden sheet and the one header that never changed. All demo data is synthetic. The Python utilities run locally without API credentials.
 
 | Skill | Give it | Get back |
 | --- | --- | --- |
@@ -15,11 +18,33 @@ The included example catches the formula replacement, a deleted hidden sheet and
 | [Just This](skills/just-this/SKILL.md) | Two Excel versions + intended edit | Allowed changes, unexpected changes, unmet requirements and review items |
 | [Messy Excel](skills/messy-excel/SKILL.md) | Record count, seed and error types | A dirty workbook, a clean reference and a field-level answer key |
 
-## Quick start
+## Install
 
-Use Python 3.9+ in the project root. The Excel utilities need openpyxl. The quote checker uses only the standard library.
+In your target project, use the [skills CLI](https://github.com/vercel-labs/skills) with Node.js 22.20+ to select one or more skills.
 
 ```sh
+npx skills add yuan123-maker/TinySkeptic
+```
+
+To pick only the Excel auditor in Codex, run `npx skills add yuan123-maker/TinySkeptic --skill just-this -a codex` instead.
+
+**Manual installation** — Copy the desired folder from [skills/](skills/) into your client's skill directory. For [Codex](https://developers.openai.com/codex/skills/), a project install of Just This should contain `.agents/skills/just-this/SKILL.md` together with its `agents/`, `references/` and `scripts/` subdirectories.
+
+**Python** — For either Excel skill, run `python -m pip install "openpyxl>=3.1.5,<4"` in the environment your agent uses. The evidence checker needs only the Python standard library.
+
+### Example prompts
+
+- **$did-i-say-that** — Compare the summary with the transcript. Which promises came from the assistant? Restore the conditions the summary missed.
+- **$just-this** — Compare the two attached workbooks. Only the font family in Data!A1:H1 should change to Arial. Show me anything else and any missed cells.
+- **$messy-excel** — Build a 500-row English test sheet with hidden whitespace and numeric text. Use seed 9, a 20% rate and a flat layout.
+
+## Quick start
+
+Run all three examples with Git and Python 3.9+ on macOS or Linux. If the project is already open at its root, skip the first two commands. No agent installation is needed.
+
+```sh
+git clone https://github.com/yuan123-maker/TinySkeptic.git
+cd TinySkeptic
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -36,16 +61,6 @@ On Windows, create the environment with `py -m venv .venv`, then activate it in 
 | Synthetic data | 1,000 records, 250 field mutations, 5 layout cases, 8,000 checked fields |
 
 The intentionally incorrect workbook should fail its audit. The demo itself succeeds when both cases behave as expected. Compare `correct.json` with `drift.json` in the output directory.
-
-## Use as agent skills
-
-Copy any whole directory inside [skills/](skills/) to the project skill directory your client recognizes. For [Codex project skills](https://developers.openai.com/codex/skills/) use `.agents/skills/<skill-name>/SKILL.md`, keeping the folder's `scripts`, `references` and `agents` directories next to the entry point. Each skill stands alone. Install the Excel dependency in the Python environment used by your agent.
-
-### Example prompts
-
-- **$did-i-say-that** — Compare the summary with the transcript. Which promises came from the assistant? Restore the conditions the summary missed.
-- **$just-this** — Compare the two attached workbooks. Only the font family in Data!A1:H1 should change to Arial. Show me anything else and any missed cells.
-- **$messy-excel** — Build a 500-row English test sheet with hidden whitespace and numeric text. Use seed 9, a 20% rate and a flat layout.
 
 ## Run utilities directly
 
@@ -82,8 +97,8 @@ For a blind cleaning exercise, give the importer only `messy.xlsx`. Keep `clean.
 python -m unittest discover -s tests -v
 ```
 
-For a separate language exercise, give an agent the first skill and [16 bilingual cases](evals/intent.json) without the answers. Ask for one primary verdict per ID in a JSON object such as `{"zh01":"overstated", ...}`. Run `python tools/score_intent.py predictions.json`. The set is a small regression exercise, not a general accuracy estimate.
+For a separate language exercise, give an agent the first skill and [16 bilingual cases](evals/intent.json) without the answers. Ask for one primary verdict per ID in a JSON object such as `{"zh01":"overstated", ...}`. Run `python tools/score_intent.py predictions.json`. Use this small set to check for regressions. It cannot estimate overall accuracy.
 
-Contributions are welcome. Include a minimal synthetic example, the expected result and a failing test when possible. Keep private transcripts, customer workbooks, credentials and generated test artifacts out of commits. The scripts make no network calls. How an agent processes attachments depends on its host.
+[Report an issue](https://github.com/yuan123-maker/TinySkeptic/issues/new/choose) or read the [contribution guide](CONTRIBUTING.md). Include a minimal synthetic example, the expected result and a failing test when possible. Keep private transcripts, customer workbooks, credentials and generated test artifacts out of commits. The scripts make no network calls. How an agent processes attachments depends on its host.
 
 [MIT license](LICENSE)

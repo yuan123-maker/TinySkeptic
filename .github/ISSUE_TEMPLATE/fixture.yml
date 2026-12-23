@@ -1,0 +1,31 @@
+name: "New test case · 补充测试场景"
+description: "Suggest an edge case for one of the skills. 提交一个容易漏掉的边界情况。"
+title: "[Case] "
+body:
+  - type: markdown
+    attributes:
+      value: "Only include fictional examples. Please do not attach real files. 只使用虚构样例，请勿附上真实文件。"
+  - type: dropdown
+    id: skill
+    attributes:
+      label: "Skill · 选择功能"
+      options:
+        - "Did I Say That? · 我说过吗？"
+        - "Just This · 只改这里"
+        - "Messy Excel · 脏数据生成器"
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: "Minimal example · 最小样例"
+      description: "Give the dialogue and claim, a cell edit and rule, or a data anomaly. 提供对话与待核实说法、单元格改动与规则，或一种数据异常。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected result and reason · 预期判断及理由"
+      description: "Which detail changes the answer? 哪一处细节决定了结果？"
+    validations:
+      required: true
