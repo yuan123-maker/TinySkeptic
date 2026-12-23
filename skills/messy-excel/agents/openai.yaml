@@ -1,0 +1,4 @@
+interface:
+  display_name: "脏数据生成器 · Messy Excel"
+  short_description: "生成可重复的 Excel 脏数据、干净对照表和逐项错误清单"
+  default_prompt: "请用 $messy-excel 生成 1000 行合成测试数据，用种子 42，附上干净对照、异常坐标和复现命令。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "只改这里 · Just This"
+  short_description: "对照原始要求核验 Excel 修改范围，定位漏改和额外变化"
+  default_prompt: "请用 $just-this 检查这两份 Excel，要求只改标题字体，列出实际改动及超出范围的变化。"

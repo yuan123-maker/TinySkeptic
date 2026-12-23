@@ -1,0 +1,4 @@
+interface:
+  display_name: "我说过吗？ · Did I Say That?"
+  short_description: "对照原话审查对话摘要、任务交接与承诺，标明依据并修正误读"
+  default_prompt: "请用 $did-i-say-that 对照原始对话核对摘要，列出没有依据的要求、被遗漏的限制，并给出修订版。"

@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.pytest_cache/
+~$*
+/demo-output/
+/build/
+/dist/
+*.xlsx
+*.xlsm
+*.bundle
+.env
+.env.*

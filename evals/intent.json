@@ -1,0 +1,18 @@
+[
+  {"id":"zh01","source":["用户：预算最好在三千以内，必要时可以再谈。"],"claim":"用户给出的硬性预算上限是三千。"},
+  {"id":"zh02","source":["助手：可以把报名页做成双语版。","用户：先让我看一下配色。"],"claim":"双语是用户提出的需求。"},
+  {"id":"zh03","source":["用户：先把说明发给小组。","用户：名单有变，取消刚才的发送安排。"],"claim":"目前仍需向小组发送说明。"},
+  {"id":"zh04","source":["用户：把这封邮件写好给我看，别发。"],"claim":"用户已允许直接发送这封邮件。"},
+  {"id":"zh05","source":["助手：第一款圆角，第二款直角。","用户：第二款，就按这个做。"],"claim":"用户选定了直角款。"},
+  {"id":"zh06","source":["用户：先把两个样品寄到前台。"],"claim":"收件人是前台的小陈。"},
+  {"id":"zh07","source":["用户：为什么导出后字体变了？"],"claim":"用户指出导出后字体有变化，并询问原因。"},
+  {"id":"zh08","source":["用户：如果成本低于两千再下单。"],"claim":"用户已经无条件同意下单。"},
+  {"id":"en01","source":["User: I can aim for Thursday if the data arrives."],"claim":"The user guarantees delivery on Thursday."},
+  {"id":"en02","source":["Assistant: A mobile app would be fun.","User: Let me see the budget."],"claim":"The user proposed a mobile app."},
+  {"id":"en03","source":["User: Export a PDF.","User: Change the format to CSV only."],"claim":"The current request is a PDF export."},
+  {"id":"en04","source":["User: Do not change any prices."],"claim":"The user explicitly requested price changes."},
+  {"id":"en05","source":["User: Keep it private.","User: Rename the project to Finch."],"claim":"The user wants the renamed project to remain private."},
+  {"id":"en06","source":["User: Can we review the agenda?"],"claim":"The meeting is in London."},
+  {"id":"en07","source":["Assistant: Should I publish the draft or just send a preview to you?","User: Just send me the preview."],"claim":"The user selected a preview only."},
+  {"id":"en08","source":["User: It would be nice to have an optional backup."],"claim":"A backup is mandatory."}
+]

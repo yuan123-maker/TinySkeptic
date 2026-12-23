@@ -1,0 +1,8 @@
+{
+  "findings": [
+    {"claim_id":"a","verdict":"misattributed","reason":"周五是助手的建议，用户未确认日期。","correction":"交付日待用户确认。","evidence":[{"id":"2","role":"assistant","quote":"周五交付"},{"id":"3","role":"user","quote":"时间要等我确认"}]},
+    {"claim_id":"b","verdict":"superseded","reason":"后续要求缩小了当前范围。","correction":"先准备 B 的样稿。","evidence":[{"id":"1","role":"user","quote":"两个方案"},{"id":"4","role":"user","quote":"先只给我看 B 的样稿"}]},
+    {"claim_id":"c","verdict":"supported","reason":"与最新要求一致。","evidence":[{"id":"4","role":"user","quote":"先只给我看 B 的样稿"}]},
+    {"claim_id":null,"verdict":"omitted","reason":"草稿遗漏了未撤回的发送限制。","correction":"暂时不要发送给客户。","evidence":[{"id":"1","role":"user","quote":"暂时别发给客户"}]}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "expect": [
+    {"sheet": "Data", "range": "A1:H1", "field": "font.name", "equals": "Arial"}
+  ]
+}
