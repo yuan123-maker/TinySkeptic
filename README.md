@@ -2,21 +2,61 @@
 
 [![TinySkeptic CI](https://github.com/yuan123-maker/TinySkeptic/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/yuan123-maker/TinySkeptic/actions/workflows/checks.yml) [![MIT](https://img.shields.io/badge/license-MIT-176655)](LICENSE)
 
-[简体中文](README.zh-CN.md) · [Install](#install) · [Run a demo](#quick-start) · [Worked examples](docs/examples.md) · [Contribute](CONTRIBUTING.md)
+**[简体中文 · 图解与操作步骤](README.zh-CN.md)** · [Download ZIP](https://github.com/yuan123-maker/TinySkeptic/archive/refs/heads/main.zip) · [Local tools](#local-tools) · [Install skills](#install) · [Contribute](CONTRIBUTING.md)
 
-**Three agent skills to catch invented promises, unintended spreadsheet edits and data import mistakes.**
+核对原话、检查 Excel 改动、生成测试数据。下载并解压，双击 **`start.html`** 就能试用中文交互示例。
 
-![Seven headers changed. E2 lost its formula, the Lookup sheet disappeared and H1 was missed.](docs/audit.svg)
+**Did I commit to Friday? What happened to my formula? Can my importer handle an invisible space?**
 
-> “Only change the header font.” The total still reads 24. Change the quantity from 3 to 4 and the total stays at 24.
+[Download the project](https://github.com/yuan123-maker/TinySkeptic/archive/refs/heads/main.zip), extract it and open **`start.html`** in a browser. Choose **English** in the top right. No installation is needed to try the examples, find exact quotes, copy prompts or save an Excel rule. For real workbook processing, use the [local tools](#local-tools).
 
-Just This spots the formula replaced by a number, the deleted hidden sheet and the one header that never changed. All demo data is synthetic. The Python utilities run locally without API credentials.
-
-| Skill | Give it | Get back |
+| Skill | Try it now | Details |
 | --- | --- | --- |
-| [Did I Say That?](skills/did-i-say-that/SKILL.md) | Conversation + proposed summary | Claims paired with verbatim evidence and a corrected draft |
-| [Just This](skills/just-this/SKILL.md) | Two Excel versions + intended edit | Allowed changes, unexpected changes, unmet requirements and review items |
-| [Messy Excel](skills/messy-excel/SKILL.md) | Record count, seed and error types | A dirty workbook, a clean reference and a field-level answer key |
+| [Did I Say That?](skills/did-i-say-that/SKILL.md) | Check who actually said “Friday” | [Evidence and verdicts](skills/did-i-say-that/references/evidence.md) |
+| [Just This](skills/just-this/SKILL.md) | Move the quantity from 3 to 4 and watch both totals | [Edit rules](skills/just-this/references/policy.md) |
+| [Messy Excel](skills/messy-excel/SKILL.md) | Choose whitespace cases and set the test size | [All 16 cases](skills/messy-excel/references/cases.md) |
+
+## Did I Say That
+
+![Friday came from the assistant. The user left the date open.](docs/source.svg)
+
+Paste one message per line with its speaker and search for an exact phrase. Read the surrounding messages before attributing consent. Copy the prompt to ask an agent to review the meaning. The offline search matches literal text.
+
+## Just This
+
+![A formula updates from 24 to 32 while a fixed number stays at 24. Two edits were out of scope and one was missed.](docs/audit.svg)
+
+In the local tools, select **Run built-in example**. Download the three sample workbooks. Compare `before.xlsx` with `drift.xlsx`, then with `correct.xlsx`. The first has two unexpected changes and one missed target. The second passes all eight font checks.
+
+## Messy Excel
+
+![Clean and messy values for leading zeros, hidden characters and missing quantities](docs/fixture.svg)
+
+Choose the layout, seed and anomaly types. The default local example verifies 8,000 fields, 250 mutations and five layout cases. Give the importer only `messy.xlsx`. Keep the clean workbook and answer key separate. [Explore all three worked examples](docs/examples.md).
+
+## Local tools
+
+Use Python 3.9+ at the project root. If you already have a compatible openpyxl, run `python3 studio.py` directly. Otherwise, set up an isolated environment first.
+
+**macOS / Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python studio.py
+```
+
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe studio.py
+```
+
+The browser opens automatically. If it doesn't, use the loopback URL printed in the terminal. Press Ctrl+C to stop. Workbook requests go to this machine only. Temporary copies are deleted at request completion. Check private content before sharing prompts or files with any agent.
+
+The local UI accepts unencrypted .xlsx files up to 10 MiB each, shows up to 100 samples per group and generates up to 5,000 records. Use the CLI for more complex policies or up to 50,000 generated rows. The display language and the generated workbook language can be set independently.
 
 ## Install
 
@@ -99,6 +139,6 @@ python -m unittest discover -s tests -v
 
 For a separate language exercise, give an agent the first skill and [16 bilingual cases](evals/intent.json) without the answers. Ask for one primary verdict per ID in a JSON object such as `{"zh01":"overstated", ...}`. Run `python tools/score_intent.py predictions.json`. Use this small set to check for regressions. It cannot estimate overall accuracy.
 
-[Report an issue](https://github.com/yuan123-maker/TinySkeptic/issues/new/choose) or read the [contribution guide](CONTRIBUTING.md). Include a minimal synthetic example, the expected result and a failing test when possible. Keep private transcripts, customer workbooks, credentials and generated test artifacts out of commits. The scripts make no network calls. How an agent processes attachments depends on its host.
+[Report an issue](https://github.com/yuan123-maker/TinySkeptic/issues/new/choose) or read the [contribution guide](CONTRIBUTING.md). Include a minimal synthetic example, the expected result and a failing test when possible. Keep private transcripts, customer workbooks, credentials and generated test artifacts out of commits. The command-line utilities process data locally. How an agent processes attachments depends on its host.
 
 [MIT license](LICENSE)

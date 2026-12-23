@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from datetime import datetime
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 from zipfile import BadZipFile
@@ -40,7 +41,13 @@ def verify(directory):
         require(right.max_row == n + (4 if report else 1), "unexpected extra or missing rows")
         require(doc["counts"] == dict(Counter(x["kind"] for x in doc["cells"] + doc["structure"])),
                 "case counts do not match")
-        require(len(doc["cells"]) == int(n * doc["rate"] + 0.5), "unexpected case count")
+        if "rounding" not in doc:
+            # Older manifests used binary floating point at half-integer boundaries.
+            expected = int(n * doc["rate"] + 0.5)
+        else:
+            require(doc["rounding"] == "decimal-half-up", "unknown rounding rule")
+            expected = int((Decimal(str(doc["rate"])) * n).to_integral_value(rounding=ROUND_HALF_UP))
+        require(len(doc["cells"]) == expected, "unexpected case count")
         cases = {c["messy_cell"]: c for c in doc["cells"]}
         require(len(cases) == len(doc["cells"]) == len({c["key"] for c in doc["cells"]}),
                 "duplicate case entry")

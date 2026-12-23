@@ -18,3 +18,5 @@ Use the original, candidate and user instruction as distinct inputs. Keep the or
 ## Boundaries
 
 A pass covers the supported fields within the expressed policy. A permission-only policy does not prove that an edit happened. A changed drawing or chart part requires visual verification. Byte differences alone do not prove that a picture moved. The comparator does not calculate formulas, inspect cached results or render Excel. Do not promise pixel-level fidelity. If a user only provides Word, PPT or PDF files, explain that this version handles Excel workbooks.
+
+For Chinese policy examples, explanations and repair steps, see [中文说明 · 检查范围和结果说明](references/policy.zh-CN.md).

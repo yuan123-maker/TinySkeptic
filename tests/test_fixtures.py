@@ -26,6 +26,16 @@ class FixtureTests(unittest.TestCase):
             self.assertEqual(doc["counts"][k], 2)
         self.assertEqual(doc["row_map"][-1]["messy_row"], 59)
 
+    def test_half_record_rounds_up_without_float_drift(self):
+        generate(self.out, rows=50, rate=0.29, layout="plain")
+        self.assertEqual(verify(self.out)["cell_changes"], 15)
+
+    def test_older_manifest_still_verifies(self):
+        doc = generate(self.out, rows=20, rate=0.25)
+        del doc["rounding"]
+        (self.out / "answer-key.json").write_text(json.dumps(doc), encoding="utf-8")
+        self.assertEqual(verify(self.out)["cell_changes"], 5)
+
     def test_case_meanings(self):
         doc = generate(self.out)
         by_kind = {c["kind"]: c for c in doc["cells"]}

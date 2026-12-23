@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from datetime import datetime, timedelta
 import json
-from math import floor
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import random
 import shutil
@@ -96,7 +96,8 @@ def mutate(sheet, row, original, kind, other):
 
 
 def allocate(n, rate, kinds, rng):
-    count = floor(n * rate + 0.5)
+    # Use the decimal input so 50 records at 29% rounds from 14.5 to 15.
+    count = int((n * Decimal(str(rate))).to_integral_value(rounding=ROUND_HALF_UP))
     # Reserve a clean reference for duplicates. All other cases can use every row.
     targets = list(range(1, n + 1))
     rng.shuffle(targets)
@@ -158,7 +159,7 @@ def generate(out, rows=100, seed=42, rate=0.25, locale="zh", layout="report", ki
                 entry["copied_from"] = first[0]
             cells.append(entry)
     doc = {"schema": 1, "sheet": SHEET, "rows": rows, "seed": seed, "locale": locale,
-           "rate": rate, "layout": layout, "kinds": list(kinds),
+           "rate": rate, "rounding": "decimal-half-up", "layout": layout, "kinds": list(kinds),
            "counts": dict(Counter(x["kind"] for x in cells + structure)),
            "row_map": row_map, "cells": cells, "structure": structure}
     out = Path(out)

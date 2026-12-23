@@ -18,3 +18,5 @@ python3 scripts/verify.py demo-output
 
 4. Return `messy.xlsx` as test input, `clean.xlsx` as reference, and `answer-key.json` for matching records, field changes and structural issues. Keep the answers separate from the input for blind tests. Report actual case counts, the exact command, and verification status. If selected types outnumber the changed records, say which were omitted.
 5. Use column A as the stable key for evaluation. In report layout, headers and gaps move physical cells. Check the row map before comparing coordinates. Only score the fields the user's cleaner was meant to restore. Arbitrary missing values and lost digits need reference information for exact recovery.
+
+For Chinese instructions, examples of all case types and scoring guidance, see [中文说明 · 异常类型与评分方法](references/cases.zh-CN.md).

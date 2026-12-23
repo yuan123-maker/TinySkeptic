@@ -1,6 +1,6 @@
 # Three checks, step by step · 示例解读
 
-[English quick start](../README.md#quick-start) · [中文快速开始](../README.zh-CN.md#本地演示)
+[English quick start](../README.md#quick-start) · [中文版逐步图解](../README.zh-CN.md) · [中文本机工具](../README.zh-CN.md#本机工具)
 
 ## Did I Say That? · 我说过吗？
 

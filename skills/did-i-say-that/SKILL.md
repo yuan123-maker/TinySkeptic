@@ -24,3 +24,5 @@ Lead with the most consequential discrepancy. Pair each disputed assertion with 
 ## Optional evidence check
 
 For machine-readable results or a long audit use [references/evidence.md](references/evidence.md). Run `python3 scripts/check_quotes.py transcript.json audit.json` from this skill folder on local copies. The script verifies exact quotes, speaker IDs, roles and source coverage. You must still decide meaning, scope and intent. Do not claim automatic access to hidden chats or authorization to publish anything.
+
+For a Chinese walkthrough of attribution, quotes and the output labels, see [中文说明 · 核对原话与证据格式](references/evidence.zh-CN.md).

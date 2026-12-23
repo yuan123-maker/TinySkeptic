@@ -18,3 +18,5 @@ __pycache__/
 answer-key.json
 /.coverage
 /coverage.xml
+/my-fixtures/
+/sample-set/

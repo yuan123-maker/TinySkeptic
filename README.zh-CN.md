@@ -1,20 +1,87 @@
-# TinySkeptic · 三个小检查工具
+# TinySkeptic · 三个能自己试的小工具
 
 [![TinySkeptic CI](https://github.com/yuan123-maker/TinySkeptic/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/yuan123-maker/TinySkeptic/actions/workflows/checks.yml) [![MIT](https://img.shields.io/badge/license-MIT-176655)](LICENSE)
 
-[English](README.md) · [安装](#安装) · [本地演示](#本地演示) · [案例解读](docs/examples.md) · [参与改进](CONTRIBUTING.md)
+**[下载完整项目 ZIP](https://github.com/yuan123-maker/TinySkeptic/archive/refs/heads/main.zip)** · [使用自己的 Excel](#本机工具) · [安装为 Skill](#安装) · [English](README.md)
 
-**只让 AI 改表头字体，为什么总价不会跟着数量变了？**
+AI 把自己的建议写成了你的承诺？只改了字体，表里的公式却没了？这里有三个小工具，帮你找原话、查表格、做测试数据。
 
-![八个表头只改了七个，E2 公式变成了数字，隐藏工作表 Lookup 被删，H1 漏改。](docs/audit.svg)
+## 先玩一分钟
 
-原本的 `=C2*D2` 被替换成了固定数字 `24`。数量从 3 改到 4，单价仍是 8，总价却没有变成 32。「只改这里」还能找出被删除的隐藏表和漏改的表头。三个 Skill 都提供虚构样例，配套脚本可以在本地运行，无需 API 密钥。
+[下载 ZIP](https://github.com/yuan123-maker/TinySkeptic/archive/refs/heads/main.zip) 并解压，双击根目录里的 **`start.html`**。页面默认中文，右上角可以切换英文。看示例无需安装 Python、Node.js 或 AI 助手。在 GitHub 里点 HTML 文件名看到的是源码，解压后用浏览器打开就能操作。
 
-| 名称 | 适合什么时候用 | 交付结果 |
+| 想做的事 | 在页面里试一试 | 中文详解 |
 | --- | --- | --- |
-| [我说过吗？](skills/did-i-say-that/SKILL.md) | 怀疑摘要把建议写成了决定 | 原话、发言人、误读之处和修订稿 |
-| [只改这里](skills/just-this/SKILL.md) | 需要核对修改前后的 Excel | 允许的改动、误改、漏改和需要人工复核的项目 |
-| [脏数据生成器](skills/messy-excel/SKILL.md) | 想测试导入或清洗程序 | 异常样本、干净对照表和逐项答案 |
+| 核对是谁答应了哪件事 | 查找“周五交付”，再搜“时间要等我确认” | [我说过吗？ · 7 种判断](skills/did-i-say-that/references/evidence.zh-CN.md) |
+| 检查 Excel 有没有误改或漏改 | 把数量从 3 拖到 4，看两个总价如何变化 | [只改这里 · 判读报告](skills/just-this/references/policy.zh-CN.md) |
+| 给导入程序准备异常样本 | 点“只选空白字符”，试试 500 行、20% 异常 | [脏数据生成器 · 16 类异常](skills/messy-excel/references/cases.zh-CN.md) |
+
+直接打开页面可查找原话、生成提示词、下载检查规则和复制命令。要读取自己的工作簿或生成真正的 Excel 文件，请使用[本机工具](#本机工具)。
+
+## 我说过吗
+
+![助手提出周五交付，用户只同意试 B，交付日期仍然待定](docs/source.zh-CN.svg)
+
+**准备**　保留发言人和时间顺序，每行一条消息，例如“助手：周五交付”。要核对整份摘要，请同时提供摘要和相关原文。
+
+**试一试**　点击“查找原话”，看命中的行号和发言人。打开“查看给 AI 的提示词”，核对内容后再复制。页面只做逐字检索，语义判断由读者或 AI 助手完成。
+
+**看结果**　周五是助手的建议，用户只同意尝试 B。完整对话还要求“暂时别发给客户”。[查看四条原始消息](examples/transcript.json) · [查看核对结果](examples/audit.json)
+
+## 只改这里
+
+![改动前公式会随数量增加到 32，改稿仍显示 24。另有隐藏表删除和 H1 漏改](docs/audit.zh-CN.svg)
+
+**准备**　原稿、改稿和具体要求。没有表格也可以在本机工具里点击“运行内置案例”，下载原稿 `before.xlsx`、正确改稿 `correct.xlsx` 和错误改稿 `drift.xlsx`。
+
+**试一试**　先放原稿，再放错误改稿。保持工作表 `Data`、范围 `A1:H1`、目标字体 `Arial`。点击“检查两份表格”，再换成正确改稿复测。
+
+**看结果**　错误改稿有 **2 处误改、1 处漏改、7 处符合范围**。点击结果分类即可查看坐标。正确改稿有 8 处允许的字体改动。滑块演示乘法关系，实际检查器读取保存的公式，不负责重算。
+
+## 脏数据生成器
+
+![前导零丢失、零宽字符和数量缺失的正确值与异常值对照](docs/fixture.zh-CN.svg)
+
+**准备**　确定行数、异常比例和随机种子。选“平表”只测试字段，选“复杂报表”会额外加入表头、空行、隐藏行列等 5 类问题。
+
+**试一试**　保留默认的 1,000 行、25%、种子 42。在本机工具里点“生成并验证”，再下载 ZIP。
+
+**看结果**　程序会回读 8,000 个字段，核对 250 处字段变化和 5 类布局问题。把 `messy.xlsx` 交给待测程序，保留 `clean.xlsx` 和 `answer-key.json` 用于评分。
+
+## 本机工具
+
+需要 Python 3.9 或更高版本。在解压出的项目目录打开终端。以下命令会创建独立环境，首次安装依赖可能需要联网。已安装合适版本 openpyxl 的用户可以直接运行 `python3 studio.py`。
+
+**macOS / Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python studio.py
+```
+
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe studio.py
+```
+
+浏览器会自动打开。没打开时，复制终端打印的 `http://127.0.0.1:…` 地址。用完在终端按 `Ctrl+C` 关闭服务。
+
+- 页面仅连接本机 Python 服务，不向项目作者或 AI 服务发送文件。每次请求使用独立临时目录，处理完成后清理。转交给其他 AI 助手前，请自行检查提示词和附件。
+- 本机页面支持每份不超过 10 MiB 的未加密 `.xlsx`，每类报告最多显示 100 个样例。勾选“隐藏单元格值”可在页面和下载报告中隐藏值，表名、位置仍会显示。
+- 本机页面最多生成 5,000 行。需要更多行或更复杂的修改规则时，可以使用[脚本](#单独运行脚本)。生成脚本上限为 50,000 行。
+
+## 常见问题
+
+| 遇到的情况 | 处理方法 |
+| --- | --- |
+| 普通页面没有选文件的按钮 | 查看右上角是否显示“离线示例”。运行 `studio.py`，在新开的“本机工具”页面操作 |
+| 找不到工作表 | 用真实表名替换 `Data`。如果不确定检查范围，先选“仅比较差异” |
+| 脚本提示输出目录已存在 | 换一个新目录名，避免覆盖之前的文件 |
+| 模板贴到 AI 里没生效 | 确认当前客户端已安装对应 Skill，并提供原始对话或两份表格 |
 
 ## 安装
 
@@ -97,6 +164,6 @@ python -m unittest discover -s tests -v
 
 还可以将第一个 Skill 和 [16 条中英文样例](evals/intent.json) 交给 AI 单独作答。要求按编号输出 JSON 对象，每题选一个主要判断，例如 `{"zh01":"overstated", ...}`。将结果存为 `predictions.json`，执行 `python tools/score_intent.py predictions.json` 评分。这套小样本适合复测具体场景，无法代表整体准确率。
 
-[提交问题](https://github.com/yuan123-maker/TinySkeptic/issues/new/choose)或查看[贡献指南](CONTRIBUTING.md)。欢迎补充最小复现样本、预期结果和测试用例。请使用虚构数据，避免提交真实对话、客户表格、凭证或临时产物。脚本本身不联网，AI 客户端如何处理附件取决于所用平台。
+[提交问题](https://github.com/yuan123-maker/TinySkeptic/issues/new/choose)或查看[贡献指南](CONTRIBUTING.md)。欢迎补充最小复现样本、预期结果和测试用例。请使用虚构数据，避免提交真实对话、客户表格、凭证或临时产物。命令行脚本离线运行，AI 客户端如何处理附件取决于所用平台。
 
 [MIT 许可](LICENSE)

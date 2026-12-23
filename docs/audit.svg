@@ -1,38 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="346" viewBox="0 0 1200 346" role="img" aria-labelledby="title desc">
-  <title id="title">TinySkeptic spreadsheet audit</title>
-  <desc id="desc">Only the header font should change. E2 lost its formula, the Lookup sheet was removed and H1 still uses Calibri.</desc>
-  <defs>
-    <linearGradient id="back" x2="1" y2=".35">
-      <stop stop-color="#0d222d"/><stop offset="1" stop-color="#102e3b"/>
-    </linearGradient>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="5" cy="5" r="1.1" fill="#72d7cb" opacity=".19"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="346" rx="20" fill="url(#back)"/>
-  <rect width="558" height="346" rx="20" fill="url(#dots)"/>
-  <g fill="none" stroke="#54e5c2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(53 50)">
-    <circle cx="23" cy="23" r="21"/>
-    <path d="m38 38 14 14M13 24l7 7 14-16"/>
-  </g>
-  <g font-family="Arial, Helvetica, sans-serif">
-    <text x="125" y="90" font-size="38" fill="#f5fbff" font-weight="700" letter-spacing="-1">TinySkeptic</text>
-    <text x="52" y="165" font-size="34" font-weight="700" fill="#f5fbff">“Just change the</text>
-    <text x="52" y="207" font-size="34" font-weight="700" fill="#f5fbff">header font.”</text>
-    <text x="52" y="283" font-size="22" fill="#89e6d6">What else changed?</text>
-  </g>
-  <g transform="translate(475 30)">
-    <rect width="690" height="286" rx="15" fill="#091a23" stroke="#36525c" stroke-width="1.5"/>
-    <g font-family="Arial, Helvetica, sans-serif">
-      <text x="29" y="42" font-size="23" fill="#e3f2f7" font-weight="700">Data!A1:H1</text>
-      <text x="659" y="42" text-anchor="end" fill="#68dfc3" font-size="20">7 of 8 headers updated</text>
-    </g>
-    <path d="M30 65h630M30 133h630M30 201h630" stroke="#26404b"/>
-    <g font-family="Menlo, Consolas, monospace" font-size="20">
-      <g fill="#ff9d91"><text x="30" y="108">EXTRA</text><text x="30" y="176">EXTRA</text></g>
-      <text x="30" y="244" fill="#fbd07f">MISSED</text>
-      <g fill="#eff6f9" font-weight="700"><text x="168" y="108">E2</text><text x="168" y="176">Lookup</text><text x="168" y="244">H1</text></g>
-      <g fill="#c0d6df"><text x="312" y="108">=C2*D2 → 24</text><text x="312" y="176">Hidden sheet deleted</text><text x="312" y="244">Calibri, expected Arial</text></g>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="398" viewBox="0 0 1080 398" role="img" aria-labelledby="title desc">
+  <title id="title">A new font. A frozen total.</title>
+  <desc id="desc">Seven headers changed. E2 lost its formula, Lookup disappeared and H1 was missed.</desc>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="1080" height="398" rx="20" fill="#0e2732" stroke="none"/>
+    <circle cx="49" cy="44" r="15" fill="none" stroke="#7ff0ce" stroke-width="4"/><path d="M61 56l10 10M42 44l5 5 10-11" stroke="#7ff0ce" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="85" y="53" font-size="24" fill="#f4fafb" font-weight="720" >TinySkeptic</text>
+    <text x="242" y="52" font-size="19" fill="#b6cdd0" font-weight="500" font-family="SFMono-Regular, Menlo, Consolas, monospace" > /  02</text>
+    <text x="330" y="52" font-size="20" fill="#7ff0ce" font-weight="680" >JUST THIS</text>
+    <text x="1040" y="52" font-size="16" fill="#b6cdd0" font-weight="500" font-family="SFMono-Regular, Menlo, Consolas, monospace" text-anchor="end" letter-spacing="1">CHECK THE EDIT</text>
+    <text x="36" y="113" font-size="34" fill="#f4fafb" font-weight="700" >A new font. A frozen total.</text>
+    <rect x="36" y="143" width="555" height="215" rx="13" fill="#14333e" stroke="#31515b"/>
+    <text x="56" y="178" font-size="19" fill="#b6cdd0" font-weight="630" >Units × price</text>
+    <text x="254" y="178" font-size="21" fill="#7ff0ce" font-weight="620" font-family="SFMono-Regular, Menlo, Consolas, monospace" >=C2*D2</text>
+    <text x="425" y="178" font-size="19" fill="#ffab97" font-weight="620" >Fixed value</text>
+    <path d="M36 197L591 197" stroke="#31515b" stroke-width="1"/>
+    <path d="M36 272L591 272" stroke="#31515b" stroke-width="1"/>
+    <text x="56" y="246" font-size="26" fill="#f4fafb" font-weight="550" font-family="SFMono-Regular, Menlo, Consolas, monospace" >3 × 8</text>
+    <text x="254" y="246" font-size="26" fill="#f4fafb" font-weight="550" font-family="SFMono-Regular, Menlo, Consolas, monospace" >24</text>
+    <text x="425" y="246" font-size="26" fill="#f4fafb" font-weight="550" font-family="SFMono-Regular, Menlo, Consolas, monospace" >24</text>
+    <text x="56" y="328" font-size="26" fill="#f4fafb" font-weight="550" font-family="SFMono-Regular, Menlo, Consolas, monospace" >4 × 8</text>
+    <text x="254" y="328" font-size="28" fill="#7ff0ce" font-weight="690" font-family="SFMono-Regular, Menlo, Consolas, monospace" >32</text>
+    <rect x="409" y="292" width="85" height="52" rx="9" fill="#4a3436" stroke="none"/>
+    <text x="425" y="328" font-size="28" fill="#ffab97" font-weight="690" font-family="SFMono-Regular, Menlo, Consolas, monospace" >24</text>
+    <text x="631" y="169" font-size="24" fill="#f4fafb" font-weight="660" >7 of 8 headers updated</text>
+    <rect x="631" y="188" width="42" height="8" rx="4" fill="#7ff0ce" stroke="none"/>
+    <rect x="682" y="188" width="42" height="8" rx="4" fill="#7ff0ce" stroke="none"/>
+    <rect x="733" y="188" width="42" height="8" rx="4" fill="#7ff0ce" stroke="none"/>
+    <rect x="784" y="188" width="42" height="8" rx="4" fill="#7ff0ce" stroke="none"/>
+    <rect x="835" y="188" width="42" height="8" rx="4" fill="#7ff0ce" stroke="none"/>
+    <rect x="886" y="188" width="42" height="8" rx="4" fill="#7ff0ce" stroke="none"/>
+    <rect x="937" y="188" width="42" height="8" rx="4" fill="#7ff0ce" stroke="none"/>
+    <rect x="988" y="188" width="42" height="8" rx="4" fill="#ffda88" stroke="none"/>
+    <text x="631" y="242" font-size="22" fill="#ffab97" font-weight="650" font-family="SFMono-Regular, Menlo, Consolas, monospace" >E2</text>
+    <text x="748" y="242" font-size="22" fill="#f4fafb" font-weight="500" >Formula replaced by 24</text>
+    <text x="631" y="293" font-size="22" fill="#ffab97" font-weight="650" font-family="SFMono-Regular, Menlo, Consolas, monospace" >Lookup</text>
+    <text x="748" y="293" font-size="22" fill="#f4fafb" font-weight="500" >Hidden sheet removed</text>
+    <text x="631" y="344" font-size="22" fill="#ffda88" font-weight="650" font-family="SFMono-Regular, Menlo, Consolas, monospace" >H1</text>
+    <text x="748" y="344" font-size="22" fill="#f4fafb" font-weight="500" >Still set to Calibri</text>
   </g>
 </svg>
